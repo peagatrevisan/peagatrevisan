@@ -18,7 +18,7 @@ import urllib.request
 USER = os.environ.get("USER_NAME", "peagatrevisan")
 TOKEN = os.environ.get("ACCESS_TOKEN", "")
 OFFLINE = os.environ.get("OFFLINE") == "1"
-EMAIL = os.environ.get("CONTACT_EMAIL", "your.email@example.com")
+EMAIL = os.environ.get("CONTACT_EMAIL") or "your.email@example.com"
 
 # ---------------------------------------------------------------------------
 # EDITE AQUI: seus dados
