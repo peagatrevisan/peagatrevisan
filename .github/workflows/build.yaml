@@ -21,7 +21,7 @@ jobs:
           python-version: "3.12"
       - name: Gerar SVGs
         env:
-          ACCESS_TOKEN: ${{ secrets.ACCESS_TOKEN }}
+          ACCESS_TOKEN: ${{ secrets.ACCESS_TOKEN || github.token }}
           USER_NAME: ${{ github.repository_owner }}
           CONTACT_EMAIL: ${{ vars.CONTACT_EMAIL }}
         run: python generate.py
