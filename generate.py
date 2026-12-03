@@ -122,7 +122,11 @@ def github_stats():
         url = f"https://api.github.com/repos/{r['nameWithOwner']}/stats/contributors"
         data = None
         for _ in range(6):  # a API responde 202 enquanto calcula
-            status, data = _req(url)
+            try:
+                status, data = _req(url)
+            except Exception as err:  # falha de rede passageira: tenta de novo
+                print("aviso:", r["nameWithOwner"], err)
+                status, data = 0, None
             if status == 200:
                 break
             time.sleep(5)
